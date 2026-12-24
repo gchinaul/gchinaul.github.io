@@ -57,7 +57,6 @@
       </div>
       <figure class="avatar">
         <picture>
-          <source media="(max-width: 759px)" srcset="img/astronaute-large.jpg" width="960" height="660">
           <img src="img/astronaute-portrait.jpg" width="880" height="1100" alt="Un astronaute entouré de fleurs" data-en-alt="An astronaut among flowers">
         </picture>
         <figcaption>
@@ -103,7 +102,7 @@
             <button data-en="Restart" type="button" id="restart" disabled>Redémarrer</button>
           </form>
           <figcaption>
-            <span class="touch-only" data-en="Swipe the screen sideways to read the end of each line.">Faites glisser l'écran pour lire la fin des lignes.</span>
+            <button type="button" class="zoom" id="zoom" aria-pressed="false"><span class="off" data-en="Enlarge the screen">Agrandir l'écran</span><span class="on" data-en="Show the whole screen">Voir tout l'écran</span></button>
             <span class="mouse-only" data-en="Move your mouse over the screen: our own driver draws the cursor.">Passez la souris sur l'écran : c'est notre pilote qui dessine le curseur.</span>
             <a href="https://github.com/gchinaul/Kernel" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a>
           </figcaption>

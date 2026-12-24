@@ -48,6 +48,13 @@
     $(`.pitch [data-line="${CSS.escape(wanted)}"]`)?.classList.add("picked");
   }
 
+  /* ---------- au téléphone, l'écran du noyau tient en entier ; un bouton l'agrandit ---------- */
+  $("#zoom").addEventListener("click", () => {
+    const wide = $("#fit").classList.toggle("wide");
+    $("#zoom").setAttribute("aria-pressed", wide);
+    $("#fit").scrollLeft = 0;
+  });
+
   /* ---------- tout lien vers le stage en ouvre le détail ---------- */
   $$('a[href="#experience"]').forEach((a) => a.addEventListener("click", () => { $$("#experience details").forEach((d) => { d.open = true; }); }));
 
@@ -348,10 +355,11 @@
 
   function drawChart() {
     const box = $("#chart");
-    const W = box.clientWidth, small = W < 640, H = small ? 300 : 440;
+    const phone = matchMedia("(max-width: 759px)").matches;
+    const W = box.clientWidth, small = W < 640, H = phone ? 340 : small ? 300 : 440;
     const left = 44, right = 8, top = 56, bottom = 30;
     // de la place à droite et en haut pour les prochains projets (kfs-4 et la suite) : suit data.js
-    const t0 = Date.parse("2024-11-01"), t1 = points[points.length - 1].time + (small ? 560 : 300) * 864e5, max = Math.ceil((total * 1.25) / 500) * 500;
+    const t0 = Date.parse("2024-11-01"), t1 = points[points.length - 1].time + (phone ? 90 : small ? 560 : 300) * 864e5, max = Math.ceil((total * 1.25) / 500) * 500;
     const x = (t) => left + ((t - t0) / (t1 - t0)) * (W - left - right);
     const y = (v) => top + (1 - v / max) * (H - top - bottom);
     const month = (time) => new Date(time).toLocaleDateString(I18N.locale, { month: "long", year: "numeric" });
@@ -389,6 +397,14 @@
         const px = x(p.time), py = y(p.total);
         svg.append(el("line", { class: "lead", x1: px, x2: px, y1: py - 8, y2: py - up + 6 }));
         svg.append(el("text", { class: "mark", x: px + dx, y: py - up }, t(fr, en)));
+      });
+    }
+
+    // au téléphone, les grandes étapes se lisent à gauche de leur point
+    if (phone) {
+      MARKS.filter(([project]) => ["minishell", "miniRT", "ft_transcendence"].includes(project)).forEach(([project, fr, en]) => {
+        const p = points.find((q) => q.label === project);
+        svg.append(el("text", { class: "mark", x: x(p.time) - 8, y: y(p.total) - 8, "text-anchor": "end" }, t(fr, en)));
       });
     }
 
@@ -442,6 +458,8 @@
     svg.addEventListener("pointermove", show);
     svg.addEventListener("pointerdown", show);
     svg.addEventListener("pointerleave", () => { tip.hidden = true; if (active) active.classList.remove("on"); });
+    // au téléphone elle passe sous la courbe, qui prend toute la largeur
+    if (phone) { todo.classList.add("below"); todo.removeAttribute("style"); }
     box.replaceChildren(svg, todo, tip);
   }
   let field = 0; // le domaine ouvert, conservé au changement de langue
