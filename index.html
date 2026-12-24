@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Gabriel Chinault: Unix kernel, security, web, data and AI">Gabriel Chinault : Unix et kernel, sécurité, web, data et IA</title>
+  <meta data-en-content="Unix and kernel, system administration, security, web, data and AI. 42 Nice." name="description" content="Unix et kernel, administration système, sécurité, web, data et IA. 42 Nice.">
+  <!-- aperçu du lien sur LinkedIn : ces adresses supposent le site publié sur https://gchinaul.github.io/ -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gchinaul.github.io/">
+  <meta property="og:title" content="Gabriel Chinault : Unix et kernel, sécurité, web, data et IA">
+  <meta property="og:description" content="Un noyau à essayer dans la page, des serveurs, de la cybersécurité, du web. 42 Nice.">
+  <meta property="og:image" content="https://gchinaul.github.io/img/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="theme-color" content="#0f3d38">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f3d38'/><path d='M7 10l7 6-7 6' stroke='%23ff7d5c' stroke-width='3.5' fill='none'/><path d='M16 23h10' stroke='%23fff' stroke-width='3.5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a data-en="Skip to projects" class="skip" href="#projets">Aller aux projets</a>
+
+  <header class="nav" id="nav">
+    <a data-en-label="Gabriel Chinault, back to top" class="logo" href="#accueil" aria-label="Gabriel Chinault, retour en haut">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8l9 8-9 8" /><path d="M16 25h12" /></svg>
+    </a>
+    <nav data-en-label="Sections" aria-label="Rubriques">
+      <a href="#experience"><span class="long" data-en="Experience">Expérience</span><span class="short" data-en="Work">Stage</span></a>
+      <a data-en="Projects" href="#projets">Projets</a>
+      <a href="#moi"><span class="long" data-en="About me">Qui je suis</span><span class="short" data-en="About">Moi</span></a>
+    </nav>
+    <div class="nav-end">
+      <a class="plain cv" data-link="cv" hidden download><span class="long" data-en="My resume">Mon CV</span><span class="short" data-en="CV">CV</span></a>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-set-lang="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn-main" href="#contact"><span class="long" data-en="Contact me">Me contacter</span><span class="short">Contact</span></a>
+    </div>
+  </header>
+
+  <nav class="sub" id="sub" data-en-label="Project areas" aria-label="Domaines de projets" hidden>
+    <a href="#systeme" data-en="Kernel">Noyau</a><a href="#bases" data-en="System">Système</a><a href="#infra" data-en="Networks">Réseaux</a><a href="#securite" data-en="Security">Sécurité</a><a href="#web">Web</a><a href="#data">Data</a>
+  </nav>
+
+  <main id="top">
+    <div class="lang lang-top" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-set-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <section class="hero" id="accueil" data-view="accueil">
+      <div class="who">
+        <h1 class="name" id="name"><span>Gabriel</span> <span>Chinault</span></h1>
+      </div>
+      <figure class="avatar">
+        <picture>
+          <source media="(max-width: 759px)" srcset="img/astronaute-large.jpg" width="960" height="660">
+          <img src="img/astronaute-portrait.jpg" width="880" height="1100" alt="Un astronaute entouré de fleurs" data-en-alt="An astronaut among flowers">
+        </picture>
+        <figcaption>
+          <p class="insignia">
+            <span class="flag" role="img" aria-label="France" data-en-label="France"></span>
+            <span class="school42"><img src="img/logos/42.svg" alt="42" width="20" height="20">Nice</span>
+          </p>
+          <a href="#astronaute" data-en="Why an astronaut?">Pourquoi un astronaute ?</a>
+        </figcaption>
+      </figure>
+        <p class="pitch">
+          <span class="line" data-line="systeme"><span data-en="I co-wrote">J'ai coécrit</span> <a href="#systeme" data-en="the kernel of an operating system">le noyau d'un système d'exploitation</a>,</span>
+          <span class="line" data-line="infra"><span data-en="deployed">déployé des</span> <a href="#infra" data-en="applications on Kubernetes">applications sur Kubernetes</a>,</span>
+          <span class="line" data-line="securite"><a href="#securite" data-en="reproduced a network attack">reproduit une attaque réseau</a> <span data-en="to learn how to stop it">pour apprendre à m'en défendre</span></span>
+          <span class="line" data-line="web"><span data-en="and am building">et je développe</span> <a href="#experience" data-en="seven applications">sept logiciels</a> <span data-en="during an internship in Monaco.">en stage à Monaco.</span></span>
+          <span class="line soon" data-line="data"><span data-en="Next:">Prochaine étape :</span> <a href="#data" data-en="data and AI">les données et l'IA</a>.</span>
+        </p>
+        <div class="seek">
+          <p class="when" data-cfg="recherche">En 2027, je cherche une seconde expérience professionnelle pour valider mon diplôme.</p>
+        </div>
+    </section>
+
+      <div id="projets">
+      <section class="chapter kernel" id="systeme" data-chapter="systeme" data-view="projets">
+        <div class="wrap">
+          <header><h2 data-en="Unix and kernel">Unix et noyau</h2><p data-en="Not a video: our kernel is running right here. Try a command.">Pas une vidéo : notre noyau tourne ici. Essayez une commande.</p></header>
+          <figure class="machine">
+          <div class="stage-head">
+            <div class="keys" id="keys">
+              <button data-en="<code>help</code>commands" type="button" data-cmd="help" disabled><code>help</code>les commandes</button>
+              <button data-en="<code>stack</code>read the stack" type="button" data-cmd="stack" disabled><code>stack</code>lire la pile</button>
+              <button data-en="<code>test-kfs-4</code>interrupts" type="button" data-cmd="test-kfs-4" disabled><code>test-kfs-4</code>interruptions</button>
+              <button data-en="<code>panic-soft</code>make it panic" type="button" data-cmd="panic-soft" disabled><code>panic-soft</code>le faire paniquer</button>
+            </div>
+          </div>
+          <div class="screen" id="fit">
+            <div id="screen"><div></div><canvas></canvas></div>
+            <p class="boot-msg" id="state" role="status">Démarrage de notre noyau…</p>
+          </div>
+          <form id="form" class="prompt" autocomplete="off">
+            <label for="cmd">kernel$&gt;</label>
+            <input data-en-placeholder="type help" id="cmd" type="text" maxlength="40" spellcheck="false" autocapitalize="off" placeholder="tapez help" disabled>
+            <button data-en="Restart" type="button" id="restart" disabled>Redémarrer</button>
+          </form>
+          <figcaption>
+            <span class="touch-only" data-en="Swipe the screen sideways to read the end of each line.">Faites glisser l'écran pour lire la fin des lignes.</span>
+            <span class="mouse-only" data-en="Move your mouse over the screen: our own driver draws the cursor.">Passez la souris sur l'écran : c'est notre pilote qui dessine le curseur.</span>
+            <a href="https://github.com/gchinaul/Kernel" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a>
+          </figcaption>
+        </figure>
+
+          <details class="how">
+          <summary data-en="See how it boots, from the first byte to interrupts">Voir comment il démarre, du premier octet aux interruptions</summary>
+          <p data-en="Our kernel, written with my teammate mmalie: over 5,000 lines of C and assembly, since May 2026. Here is what it does, at the address where it does it.">Notre noyau, écrit en binôme avec mmalie : plus de 5&#8239;000 lignes de C et d'assembleur, depuis mai 2026. Voici ce qu'il fait, à l'adresse où il le fait.</p>
+        <div data-en-label="Boot steps" class="tabs" role="tablist" aria-label="Étapes du démarrage">
+          <button type="button" role="tab" aria-selected="false" data-en="Boot">Démarrer</button>
+          <button type="button" role="tab" aria-selected="false" data-en="Screen">Écran</button>
+          <button type="button" role="tab" aria-selected="false">Segments</button>
+          <button type="button" role="tab" aria-selected="false" data-en="Paging">Pagination</button>
+          <button type="button" role="tab" aria-selected="false" data-en="Interrupts">Interruptions</button>
+        </div>
+        <div class="story">
+          <div class="map-col">
+            <div class="map" aria-hidden="true">
+              <div class="seg s-kspace" data-seg="kspace"><code>0xC0000000</code><span data-en="Kernel space">Espace noyau</span></div>
+              <div class="seg s-uspace" data-seg="uspace"><code>0x40000000</code><span data-en="User space">Espace utilisateur</span></div>
+              <div class="seg s-image" data-seg="image"><code>0x00100000</code><span data-en="Our kernel, at 1&#8239;MiB">Notre noyau, à 1&#8239;Mio</span></div>
+              <div class="seg s-vga" data-seg="vga"><code>0x000B8000</code><span data-en="VGA screen">Écran VGA</span></div>
+              <div class="seg s-gdt" data-seg="gdt"><code>0x00000800</code><span data-en="Segment table">Table des segments</span></div>
+              <div class="seg s-zero"><code>0x00000000</code></div>
+            </div>
+            <p data-en="Memory map, not to scale." class="map-note">Carte mémoire, pas à l'échelle.</p>
+          </div>
+
+          <div class="steps">
+            <div class="step" role="tabpanel" data-focus="image">
+              <h3 data-en="Taking control">Prendre la main</h3>
+              <p data-en="GRUB recognizes our multiboot header, loads the kernel at 1&#8239;MiB and jumps to <code>_start</code>. We set up a stack, then we are into C.">GRUB reconnaît notre en-tête multiboot, charge le noyau à 1&#8239;Mio et saute dans <code>_start</code>. On installe une pile, puis on entre dans le C.</p>
+              <figure class="code"><figcaption>grub/multiboot.asm</figcaption><pre data-lang="asm">_start:
+    mov esp, stack_top
+
+    push ebx        ; multiboot magic
+    push eax        ; multiboot info addr
+
+    extern kmain
+    call kmain</pre></figure>
+            </div>
+            <div class="step" role="tabpanel" data-focus="vga">
+              <h3 data-en="Writing to the screen">Écrire à l'écran</h3>
+              <p data-en="No <code>printf</code>: showing a character means writing two bytes at the right spot in video memory.">Pas de <code>printf</code> : afficher un caractère, c'est écrire deux octets au bon endroit de la mémoire vidéo.</p>
+              <figure class="code"><figcaption>drivers/term.c</figcaption><pre data-lang="c">void term_putentryat(char c, ui8_t color, size_t x, size_t y)
+{
+    size_t index;
+
+    if (x >= VGA_WIDTH || y >= VGA_HEIGHT)
+        return;
+
+    index = y * VGA_WIDTH + x;
+    term_write_cell(index, c, color);
+}</pre></figure>
+            </div>
+            <div class="step" role="tabpanel" data-focus="gdt">
+              <h3 data-en="Splitting memory into segments">Découper la mémoire en segments</h3>
+              <p data-en="Code, data and stack, for both kernel and user: the segment table tells the processor who is allowed to do what.">Code, données et pile, pour le noyau comme pour l'utilisateur : la table des segments dit au processeur qui a le droit de faire quoi.</p>
+              <figure class="code"><figcaption>tables/gdt.c</figcaption><pre data-lang="c">gdt_set_segment(0, 0, 0, GDT_NULL, 0x00);
+gdt_set_segment(1, 0, GDT_LIMIT_4GB, GDT_KERNEL_CODE, ...);
+gdt_set_segment(2, 0, GDT_LIMIT_4GB, GDT_KERNEL_DATA, ...);
+gdt_set_segment(3, 0, GDT_LIMIT_4GB, GDT_KERNEL_STACK, ...);
+gdt_set_segment(4, 0, GDT_LIMIT_4GB, GDT_USER_CODE, ...);
+gdt_set_segment(5, 0, GDT_LIMIT_4GB, GDT_USER_DATA, ...);
+gdt_set_segment(6, 0, GDT_LIMIT_4GB, GDT_USER_STACK, ...);
+
+gdt_flush((ui32_t)&amp;gp);</pre></figure>
+            </div>
+            <div class="step" role="tabpanel" data-focus="uspace kspace">
+              <h3 data-en="Turning on paging">Activer la pagination</h3>
+              <p data-en="Every address now goes through our page tables. Two bits in the <code>cr0</code> register, and there is no more room for error.">Chaque adresse passe désormais par nos tables de pages. Deux bits dans le registre <code>cr0</code>, et il n'y a plus droit à l'erreur.</p>
+              <figure class="code"><figcaption>mm/paging.asm</figcaption><pre data-lang="asm">paging_load_directory:
+    mov eax, [esp + 4]
+    mov cr3, eax        ; load the page directory
+    ret
+
+paging_enable:
+    mov eax, cr0
+    or eax, 0x80010000
+    mov cr0, eax
+    ret</pre></figure>
+            </div>
+            <div class="step" role="tabpanel" data-focus="image">
+              <h3 data-en="Listening to the hardware <span class='wip-tag'>kfs-4</span>">Écouter le matériel <span class="wip-tag">kfs-4</span></h3>
+              <p data-en="Keyboard and mouse are no longer polled in a loop: they interrupt the processor, which looks up what to do in our interrupt table.">Clavier et souris ne sont plus interrogés en boucle : ils préviennent le processeur, qui cherche la marche à suivre dans notre table d'interruptions.</p>
+              <figure class="code"><figcaption>tables/idt.c</figcaption><pre data-lang="c">kmemset(idt, 0, sizeof(idt));
+PIC_remap();
+i = 0;
+while (i &lt; IDT_ENTRIES)
+{
+    idt_set_gate(i, (ui32_t)isr_stub_table[i]);
+    i++;
+}
+idtp.limit = sizeof(idt) - 1;
+idtp.base = (ui32_t)&amp;idt;
+idt_load(&amp;idtp);</pre></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="road">
+          <p data-en="kfs-1 to kfs-3 are passed, kfs-4 is finished. The goal: go all the way to <strong>kfs-x</strong>.">kfs-1 à kfs-3 sont validés, kfs-4 est terminé. L'objectif : aller jusqu'à <strong>kfs-x</strong>.</p>
+          <ol data-en-label="Kernel stage progress" aria-label="Avancement des étapes du noyau">
+            <li class="done">kfs-1</li><li class="done">kfs-2</li><li class="done">kfs-3</li><li class="ready">kfs-4</li><li>kfs-5</li><li>kfs-6</li><li>kfs-7</li><li>kfs-8</li><li>kfs-9</li><li>kfs-x</li>
+          </ol>
+        </div>
+        </details>
+        </div>
+      </section>
+
+      <!-- logos : simple-icons (CC0), aux couleurs de chaque marque -->
+      <section class="chapter band" data-chapter="systeme" data-view="projets" aria-label="Langages et outils" data-en-label="Languages and tools">
+        <ul class="wrap logos">
+          <li><img src="img/logos/c.svg" alt="" width="42" height="42"><span>C</span></li>
+          <li><img src="img/logos/cplusplus.svg" alt="" width="42" height="42"><span>C++</span></li>
+          <li><img src="img/logos/asm.svg" alt="" width="42" height="42"><span data-en="Assembly">Assembleur</span></li>
+          <li><img src="img/logos/rust.svg" alt="" width="42" height="42"><span>Rust</span></li>
+          <li><img src="img/logos/python.svg" alt="" width="42" height="42"><span>Python</span></li>
+          <li><img src="img/logos/javascript.svg" alt="" width="42" height="42"><span>JavaScript</span></li>
+          <li><img src="img/logos/typescript.svg" alt="" width="42" height="42"><span>TypeScript</span></li>
+          <li><img src="img/logos/html5.svg" alt="" width="42" height="42"><span>HTML</span></li>
+          <li><img src="img/logos/css.svg" alt="" width="42" height="42"><span>CSS</span></li>
+          <li><img src="img/logos/docker.svg" alt="" width="42" height="42"><span>Docker</span></li>
+          <li><img src="img/logos/kubernetes.svg" alt="" width="42" height="42"><span>Kubernetes</span></li>
+          <li><img src="img/logos/argo.svg" alt="" width="42" height="42"><span>Argo CD</span></li>
+        </ul>
+      </section>
+
+      <section class="chapter tinted" id="bases" data-chapter="systeme" data-view="projets">
+        <div class="wrap">
+          <header><h2 data-en="Systems programming">Programmation système</h2><p data-en="Under the hood of Unix: the shell, memory, processes.">Sous le capot d'Unix : le shell, la mémoire, les processus.</p></header>
+
+          <div class="duo">
+            <article>
+              <h3>minishell</h3>
+              <p data-en="A shell written from scratch: it runs programs, chains them and reacts to the keyboard, like the system one.">Un shell écrit de zéro : il lance des programmes, les enchaîne et réagit au clavier, comme celui du système.</p>
+              <figure class="shot">
+                <img src="img/projets/minishell.svg" width="340" height="140" loading="lazy" alt="Un terminal avec des commandes enchaînées" data-en-alt="A terminal with chained commands">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>malloc</h3>
+              <p data-en="Memory management rewritten by hand: my code decides where every byte goes.">La gestion de la mémoire réécrite à la main : où va chaque octet, c'est mon code qui le décide.</p>
+              <figure class="shot">
+                <img src="img/projets/malloc.svg" width="340" height="140" loading="lazy" alt="Des blocs de mémoire occupés et libres" data-en-alt="Used and free memory blocks">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="113 out of 100">113 sur 100</strong> <a href="https://github.com/gchinaul/ft_malloc" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+          </div>
+          <details class="more">
+            <summary data-en="See the C++ modules and &lt;span data-combien&gt;&lt;/span&gt; other projects">Voir les modules de C++ et <span data-combien>7</span> autres projets</summary>
+          <div class="duo">
+            <article data-nomme>
+              <h3 data-en="CPP 00 to 09">CPP 00 à 09</h3>
+              <p data-en="Object-oriented programming, from classes to containers: inheritance, polymorphism, exceptions, templates.">La programmation objet, des classes aux conteneurs : héritage, polymorphisme, exceptions, modèles.</p>
+              <figure class="shot">
+                <img src="img/projets/cpp.svg" width="340" height="140" loading="lazy" alt="Deux classes qui héritent d&#x27;une classe commune" data-en-alt="Two classes inheriting from a common one">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/cplusplus.svg" alt="C++" title="C++" width="20" height="20"></span><strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>taskmaster</h3>
+              <p data-en="A process supervisor: it starts programs, watches them and restarts them when they crash.">Un superviseur de programmes : il les lance, les surveille et les relance quand ils tombent.</p>
+              <figure class="shot">
+                <img src="img/projets/taskmaster.svg" width="340" height="140" loading="lazy" alt="Une liste de programmes surveillés, dont un relancé" data-en-alt="A list of supervised programs, one restarting">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/cplusplus.svg" alt="C++" title="C++" width="20" height="20"></span> <strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>Philosophers</h3>
+              <p data-en="Tasks running at the same time, sharing resources without ever deadlocking.">Des tâches qui tournent en même temps et partagent des ressources sans jamais se bloquer.</p>
+              <figure class="shot">
+                <img src="img/projets/philosophers.svg" width="340" height="140" loading="lazy" alt="Cinq convives autour d&#x27;une table, avec leurs fourchettes" data-en-alt="Five diners around a table with their forks">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>libasm</h3>
+              <p data-en="C library functions rewritten in assembly, as close to the processor as it gets.">Des fonctions de la bibliothèque C réécrites en assembleur, au plus près du processeur.</p>
+              <figure class="shot">
+                <img src="img/projets/libasm.svg" width="340" height="140" loading="lazy" alt="Une fonction écrite en assembleur" data-en-alt="A function written in assembly">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/asm.svg" alt="x86 ASM" title="x86 ASM" width="20" height="20"></span> <strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>minitalk</h3>
+              <p data-en="Two programs talking through plain Unix signals, one bit at a time.">Deux programmes qui se parlent avec de simples signaux Unix, un bit à la fois.</p>
+              <figure class="shot">
+                <img src="img/projets/minitalk.svg" width="340" height="140" loading="lazy" alt="Un client envoie une lettre à un serveur, bit par bit" data-en-alt="A client sends a letter to a server bit by bit">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>Libft</h3>
+              <p data-en="My own C library: the basic functions rewritten one by one, then reused in my projects.">Ma propre bibliothèque C : les fonctions de base réécrites une à une, puis réutilisées dans mes projets.</p>
+              <figure class="shot">
+                <img src="img/projets/libft.svg" width="340" height="140" loading="lazy" alt="Des fonctions C réécrites" data-en-alt="Rewritten C functions">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>get_next_line</h3>
+              <p data-en="Reading a file, the keyboard or a connection, one line after another.">Lire un fichier, le clavier ou une connexion, une ligne après l'autre.</p>
+              <figure class="shot">
+                <img src="img/projets/gnl.svg" width="340" height="140" loading="lazy" alt="Une ligne extraite d&#x27;un fichier" data-en-alt="One line taken from a file">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>ft_printf</h3>
+              <p data-en="The C printing function rewritten, variable number of arguments included.">La fonction d'affichage du C, réécrite, avec son nombre d'arguments variable.</p>
+              <figure class="shot">
+                <img src="img/projets/printf.svg" width="340" height="140" loading="lazy" alt="Un appel d&#x27;affichage et son résultat" data-en-alt="A print call and its output">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+          </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="chapter" id="infra" data-chapter="infra" data-view="projets">
+        <div class="wrap">
+          <header><h2 data-en="Servers and networks">Serveurs et réseaux</h2><p data-en="Install, connect, deploy, and keep it running.">Installer, relier, déployer, et garder en marche.</p></header>
+          <div class="duo">
+            <article>
+              <h3>Inception-<wbr>of-Things</h3>
+              <p data-en="Kubernetes clusters, with Argo CD deploying every new version on its own.">Des clusters Kubernetes, et Argo CD qui déploie seul chaque nouvelle version.</p>
+              <figure class="shot">
+                <img src="img/projets/iot.svg" width="340" height="140" loading="lazy" alt="Un envoi de code déployé par Argo CD dans un cluster" data-en-alt="A code push deployed by Argo CD into a cluster">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/kubernetes.svg" alt="Kubernetes" title="Kubernetes" width="20" height="20"><img src="img/logos/argo.svg" alt="Argo CD" title="Argo CD" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong> <a href="https://github.com/gchinaul/Inception_of_Things" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+            <article>
+              <h3>Inception</h3>
+              <p data-en="A full website split into containers: web server, application and database.">Un site complet réparti dans des conteneurs : serveur web, application et base de données.</p>
+              <figure class="shot">
+                <img src="img/projets/inception.svg" width="340" height="140" loading="lazy" alt="Trois conteneurs reliés : serveur, application, base" data-en-alt="Three linked containers: server, application, database">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/docker.svg" alt="Docker" title="Docker" width="20" height="20"></span> <strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+          </div>
+          <details class="more">
+            <summary data-en="See the &lt;span data-combien&gt;&lt;/span&gt; other projects">Voir les <span data-combien>2</span> autres projets</summary>
+          <div class="duo">
+            <article>
+              <h3>Born2beroot</h3>
+              <p data-en="A Linux server installed and locked down in a virtual machine: disks, accounts, access, firewall.">Un serveur Linux installé et verrouillé dans une machine virtuelle : disques, comptes, accès, pare-feu.</p>
+              <figure class="shot">
+                <img src="img/projets/born2beroot.svg" width="340" height="140" loading="lazy" alt="Un serveur verrouillé et ses réglages" data-en-alt="A locked down server and its settings">
+              </figure>
+              <p class="meta"><strong data-en="110 out of 100">110 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>NetPractice</h3>
+              <p data-en="Broken networks to repair: IP addresses, masks, gateways and routes.">Des réseaux en panne à réparer : adresses IP, masques, passerelles et routes.</p>
+              <figure class="shot">
+                <img src="img/projets/netpractice.svg" width="340" height="140" loading="lazy" alt="Un réseau avec un lien à réparer" data-en-alt="A network with one link to fix">
+              </figure>
+              <p class="meta"><strong data-en="100 out of 100">100 sur 100</strong></p>
+            </article>
+          </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="chapter tinted" id="securite" data-chapter="securite" data-view="projets">
+        <div class="wrap">
+          <header><h2 data-en="Cybersecurity">Cybersécurité</h2><p data-en="Understanding an attack is where defending against it begins.">Comprendre une attaque, c'est commencer à s'en défendre.</p></header>
+          <div class="duo">
+            <article>
+              <h3>ft_<wbr>malcolm</h3>
+              <p data-en="Fooling a machine about who another one is (ARP spoofing), to understand how to prevent it.">Tromper une machine sur l'identité d'une autre (usurpation ARP), pour comprendre comment l'empêcher.</p>
+              <figure class="shot">
+                <img src="img/projets/malcolm.svg" width="340" height="140" loading="lazy" alt="Une machine se fait passer pour une autre sur le réseau" data-en-alt="One machine posing as another on the network">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="110 out of 100">110 sur 100</strong> <a href="https://github.com/gchinaul/ft_malcolm" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+            <article>
+              <h3>woody_<wbr>woodpacker</h3>
+              <p data-en="With a teammate: a program that encrypts another one and teaches it to decrypt itself when it starts.">En binôme : un programme qui en chiffre un autre, et lui apprend à se déchiffrer tout seul au lancement.</p>
+              <figure class="shot">
+                <img src="img/projets/woody.svg" width="340" height="140" loading="lazy" alt="Un programme chiffré qui se déchiffre au lancement" data-en-alt="An encrypted program that decrypts itself at launch">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"><img src="img/logos/asm.svg" alt="x86 ASM" title="x86 ASM" width="20" height="20"></span> <strong data-en="110 out of 100">110 sur 100</strong> <a href="https://github.com/gchinaul/woody_woodpacker" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="experience" data-chapter="experience" data-view="experience">
+        <div class="wrap">
+          <header><h2 data-en="A six-month internship in Monaco">Six mois de stage à Monaco</h2><p data-en="In progress: seven applications, most of them in use, and time in the workshop. I am learning to program to sell products and tools.">En cours : sept logiciels, la plupart en service, et du travail à l'atelier. J'y apprends à programmer pour vendre des produits et des outils.</p>
+            <p class="period" data-en="5 October 2026 to 5 April 2027. Web, AI, data, cybersecurity and low-level programming.">Du 5 octobre 2026 au 5 avril 2027. Web, IA, data, cybersécurité et programmation bas niveau.</p></header>
+          <details class="more">
+            <summary data-en="See what I built">Voir ce que j'ai fait</summary>
+          <div class="duo">
+            <article>
+              <h3 data-en="Organising work">Organiser le travail</h3>
+              <ul class="did">
+                <li data-en="A project and task management tool">Un outil de gestion de projet et de suivi des tâches</li>
+                <li data-en="Worksites followed in real time, on mobile">Suivi des chantiers en temps réel, sur mobile</li>
+              </ul>
+              <p class="meta"><span class="stack">Next.js, React, PostgreSQL, Docker</span></p>
+            </article>
+            <article>
+              <h3 data-en="Playing video">Diffuser de la vidéo</h3>
+              <ul class="did">
+                <li data-en="A content manager for screens, at prototype stage">Une régie pour des écrans, au stade du prototype</li>
+                <li data-en="A video platform">Une plateforme de vidéos</li>
+              </ul>
+              <p class="meta"><span class="stack">Next.js, TypeScript, Fastify, PostgreSQL, Docker</span></p>
+            </article>
+            <article>
+              <h3 data-en="Showing and selling in 3D">Montrer et vendre en 3D</h3>
+              <ul class="did">
+                <li data-en="A configurator">Un configurateur</li>
+                <li data-en="Websites for retail chains">Des sites pour des réseaux de magasins</li>
+                <li data-en="The dashboard that runs them">Le tableau de bord qui les pilote</li>
+              </ul>
+              <p class="meta"><span class="stack">React, Three.js, Next.js, PostgreSQL</span></p>
+            </article>
+            <article>
+              <h3 data-en="In the workshop">À l'atelier</h3>
+              <ul class="did">
+                <li data-en="Motherboard repair and embedded C++">Réparation de cartes mères et C++ embarqué</li>
+                <li data-en="LEDs soldered for an event">LED soudées pour un événement</li>
+                <li data-en="Laser cutting, 3D printing, networking">Découpe laser, impression 3D, réseau</li>
+              </ul>
+            </article>
+          </div>
+          <p class="aside" data-en="These are internal tools: no names or screenshots here, I am happy to talk about them in an interview.">Ce sont des outils internes : ni nom ni capture ici, j'en parle volontiers en entretien.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="chapter tinted" id="web" data-chapter="web" data-view="projets">
+        <div class="wrap">
+          <header><h2 data-en="Web and applications">Web et applications</h2><p data-en="From the protocol to a product people use.">Du protocole jusqu'au produit que des gens utilisent.</p></header>
+          <div class="duo">
+            <article>
+              <h3>ft_<wbr>transcendence</h3>
+              <p data-en="A web application built as a team, from choosing the product to getting it running.">Une application web construite en équipe, du choix du produit à sa mise en route.</p>
+              <figure class="shot">
+                <img src="img/projets/transcendence.svg" width="340" height="140" loading="lazy" alt="La maquette d&#x27;une application web" data-en-alt="A web application wireframe">
+              </figure>
+              <p class="meta"><strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>webserv</h3>
+              <p data-en="A web server written in C++, that any browser can talk to.">Un serveur web écrit en C++, que n'importe quel navigateur sait interroger.</p>
+              <figure class="shot">
+                <img src="img/projets/webserv.svg" width="340" height="140" loading="lazy" alt="Un navigateur interroge le serveur, qui répond" data-en-alt="A browser queries the server, which answers">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/cplusplus.svg" alt="C++" title="C++" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+          </div>
+          <p class="aside" data-en="Some team projects stay private, at the team's request.">Certains projets de groupe restent privés, à la demande de l'équipe.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="data" data-chapter="data" data-view="projets">
+        <div class="wrap">
+          <header><h2 data-en="Maths and algorithms, then data and AI">Maths et algorithmes, puis données et IA</h2><p data-en="Finding the right method before writing the first line.">Trouver la bonne méthode avant d'écrire la première ligne.</p></header>
+          <div class="duo">
+            <article>
+              <h3>Quantum</h3>
+              <p data-en="Algorithms for a quantum computer, tested all the way to an IBM machine.">Des algorithmes pour ordinateur quantique, testés jusque sur une machine d'IBM.</p>
+              <figure class="shot">
+                <a href="https://raw.githubusercontent.com/gchinaul/Quantum_Computer/HEAD/ex4/histogram_hardware.png" target="_blank" rel="noopener"><img src="img/projets/quantum.svg" width="340" height="140" loading="lazy" alt="Mesures d&#x27;un état de Bell : 226 fois 00, 9 fois 01, 15 fois 10, 250 fois 11" data-en-alt="Bell state measurements: 226 times 00, 9 times 01, 15 times 10, 250 times 11"></a>
+                <figcaption data-en="A Bell state measured on an IBM machine, noise included.">Un état de Bell mesuré sur une machine d'IBM, bruit compris.</figcaption>
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/python.svg" alt="Python" title="Python" width="20" height="20"></span> <strong data-en="In progress">En cours</strong> <a href="https://github.com/gchinaul/Quantum_Computer" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+            <article>
+              <h3>push_swap</h3>
+              <p data-en="Sorting numbers with a few allowed operations, in as few moves as possible.">Trier des nombres avec quelques opérations imposées, en aussi peu de coups que possible.</p>
+              <figure class="shot">
+                <img src="img/projets/pushswap.svg" width="340" height="140" loading="lazy" alt="Les deux piles au départ, à mi-tri, puis triées" data-en-alt="Both stacks at the start, halfway, then sorted">
+                <figcaption data-en="A real sort of 100 numbers by my code. 581 moves on average over 200 runs.">Un vrai tri de 100 nombres par mon code. 581 coups en moyenne sur 200 essais.</figcaption>
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong> <a href="https://github.com/gchinaul/Push_Swap" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+          </div>
+          <details class="more">
+            <summary data-en="See the &lt;span data-combien&gt;&lt;/span&gt; other projects">Voir les <span data-combien>3</span> autres projets</summary>
+          <div class="duo">
+            <article>
+              <h3>miniRT</h3>
+              <p data-en="Maths written in C: vectors, intersections and light, to render a 3D image one ray at a time.">Des maths écrites en C : vecteurs, intersections et lumière, pour calculer une image en trois dimensions, rayon par rayon.</p>
+              <figure class="shot">
+                <img src="img/projets/minirt.svg" width="340" height="140" loading="lazy" alt="Deux sphères éclairées et le trajet d&#x27;un rayon" data-en-alt="Two lit spheres and the path of a ray">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>FdF</h3>
+              <p data-en="A wireframe landscape drawn in 3D from a grid of heights.">Un relief en fil de fer, dessiné en trois dimensions à partir d'une grille de hauteurs.</p>
+              <figure class="shot">
+                <img src="img/projets/fdf.svg" width="340" height="140" loading="lazy" alt="Un relief en fil de fer" data-en-alt="A wireframe landscape">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="125 out of 100">125 sur 100</strong></p>
+            </article>
+            <article>
+              <h3>CC1</h3>
+              <p data-en="A C89 compiler I am writing from scratch. First step: lexical analysis.">Un compilateur C89 que j'écris en partant de zéro. Première étape : l'analyse lexicale.</p>
+              <figure class="shot">
+                <img src="img/projets/cc1.svg" width="340" height="140" loading="lazy" alt="Un automate découpe le code en mots" data-en-alt="An automaton splits the code into tokens">
+              </figure>
+              <p class="meta"><span class="langs"><img src="img/logos/c.svg" alt="C" title="C" width="20" height="20"></span> <strong data-en="In progress">En cours</strong> <a href="https://github.com/gchinaul/CC1" target="_blank" rel="noopener" data-en="Read the code">Lire le code</a></p>
+            </article>
+          </div>
+          </details>
+        </div>
+      </section>
+
+      </div>
+
+    <section class="about tinted" id="moi" data-view="moi">
+      <div class="wrap">
+        <h2 data-en="About me">Qui je suis</h2>
+        <p class="intro" data-en="When a problem resists me, I go down a level until I understand what is really going on. That is how I ended up writing a kernel.">Quand un problème me résiste, je descends d'un niveau jusqu'à comprendre ce qui se passe vraiment. C'est pour ça que j'ai fini par écrire un noyau.</p>
+        <div class="astro" id="astronaute">
+          <h3 data-en="Why an astronaut?">Pourquoi un astronaute ?</h3>
+          <p data-en="Before going to space, you train for a long time and you accept sacrifices. That is how I work: I aim far, and I keep working until I get there.">Avant de partir dans l'espace, on s'entraîne longtemps et on accepte des sacrifices. Je fonctionne comme ça : je vise loin, et je travaille jusqu'à y arriver.</p>
+        </div>
+        <p class="share" data-en="I am an ambassador for 42 Nice, and ft_resume, a peer interview project, taught me to explain what I can do.">Je suis ambassadeur de 42 Nice, et avec ft_resume, un projet d'entretiens entre élèves, j'ai appris à présenter ce que je sais faire.</p>
+        <p class="share" data-en="Before 42: a vocational baccalauréat in electrical technology, then the first year of a BTS in digital systems. English: professional level.">Avant 42 : un bac pro électrotechnique, puis une première année de BTS Systèmes numériques. Anglais : niveau professionnel.</p>
+        <p class="school-note" data-en="42 has no lectures and no teachers: you learn through projects, reviewed by other students, and a score above 100 comes from bonuses. I am working towards two French state-registered titles (RNCP): first Unix and kernel, system administration and security; then web, data and AI.">À 42, il n'y a ni cours ni professeurs : on apprend par projets, corrigés entre élèves, et un score au-delà de 100 vient des bonus. Je prépare deux titres reconnus par l'État (RNCP) : le premier en Unix et kernel, administration système et sécurité ; le second en web, data et IA.</p>
+        <div class="panel level">
+          <div class="level-head">
+            <img src="img/logos/42.svg" alt="42" width="60" height="60">
+            <div>
+              <h3 id="level">Niveau 16,85</h3>
+              <p data-en="42 Nice, common core completed.">42 Nice, tronc commun terminé.</p>
+            </div>
+            <p class="target" data-en="Target: level 25">Objectif : niveau 25</p>
+          </div>
+          <div class="xp" role="img" aria-label="Niveau 16,85. Le niveau 21 correspond au RNCP 7. La barre monte jusqu'à 25, mon objectif."></div>
+          <p class="scale" aria-hidden="true"><span class="at21" data-en="21: RNCP 7">21 : RNCP 7</span><span class="at25">25</span></p>
+        </div>
+                <div class="panel">
+        <h3><span id="total">3 142</span> <span data-en="hours of passed projects">heures de projets validés</span></h3>
+        <p class="note" data-en="Since November 2024. Each dot is a project, placed on the date it was passed. The height adds up the workload 42 estimates for each one, exams excluded.">Depuis novembre 2024. Chaque point est un projet, placé à sa date de validation ; la hauteur cumule la charge que 42 estime pour chacun, hors examens.</p>
+        <div class="chart" id="chart"></div>
+        <details class="table">
+          <summary data-en="See all &lt;span data-total-projets&gt;&lt;/span&gt; projects and their dates">Voir les <span data-total-projets>34</span> projets et leurs dates</summary>
+          <table>
+            <thead><tr><th data-en="Passed on" scope="col">Validé le</th><th data-en="Project" scope="col">Projet</th><th data-en="Estimated workload" scope="col">Charge estimée</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-view="contact">
+      <div class="wrap">
+        <h2 data-en="Let's work together.">Travaillons ensemble.</h2>
+        <div>
+          <p data-cfg="dispo" hidden></p>
+          <p data-en="Hiring for 2027, or have a question about the code? Write to me.">Vous recrutez pour 2027, ou vous avez une question sur le code ? Écrivez-moi.</p>
+          <a class="mail" data-link="email" hidden><span data-cfg="email" hidden></span></a>
+          <div class="actions">
+            <button data-en="Copy address" type="button" class="btn btn-main big" id="copy" data-need="email" hidden>Copier l'adresse</button>
+            <a class="btn btn-line big" data-link="linkedin" hidden target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-line big" href="https://github.com/gchinaul" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Gabriel Chinault, Nice.</p>
+    <p data-en="<a href='https://github.com/copy/v86' target='_blank' rel='noopener'>v86</a> emulator, BSD license. Everything else is written without libraries.">Émulateur <a href="https://github.com/copy/v86" target="_blank" rel="noopener">v86</a>, licence BSD. Le reste est écrit sans bibliothèque.</p>
+  </footer>
+
+  <dialog class="ongoing" id="ongoing" aria-labelledby="ongoing-title">
+    <div class="ongoing-head">
+      <h3 id="ongoing-title" data-en="In progress and coming up">En cours et à venir</h3>
+      <form method="dialog"><button class="close" aria-label="Fermer" data-en-label="Close">×</button></form>
+    </div>
+    <div class="ongoing-body">
+      <p class="ongoing-lead" id="ongoing-lead"></p>
+      <div class="chips" id="later-tabs" role="tablist" aria-label="Domaines" data-en-label="Fields"></div>
+      <div id="later-panel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="vendor/libv86.js"></script>
+  <script src="app.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+seabios.bin : SeaBIOS, licence LGPLv3. Sources : https://github.com/coreboot/seabios
+vgabios.bin : VGABios (LGPL). Sources : https://github.com/coreboot/seabios et https://savannah.nongnu.org/projects/vgabios
+libv86.js, v86.wasm : v86, licence BSD (voir LICENSE-v86). Sources : https://github.com/copy/v86

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CV Gabriel Chinault</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block">
+  <style>
+    /* Une page A4. Le PDF est fabriqué à partir de ce fichier par faire-cv.sh. */
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto; padding: 13mm 15mm 10mm; background: #fff; color: #14251f; font: 9.3pt/1.4 Archivo, Helvetica, Arial, sans-serif; font-kerning: none; display: flex; flex-direction: column; }
+    a { color: inherit; text-decoration: none; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
+    h1 { color: #0f3d38; font-size: 30pt; line-height: 1; font-weight: 800; font-stretch: 114%; }
+    h1 i { display: inline-block; width: .42em; height: .1em; margin-left: .1em; background: #ff7d5c; }
+    .role { margin-top: 2.5mm; font-size: 13pt; font-weight: 550; color: #0f3d38; }
+    .contact { margin-top: 2.5mm; display: flex; flex-wrap: wrap; gap: 0 5mm; color: #4c625b; font-size: 9pt; }
+    .contact a { border-bottom: .6pt solid #ff7d5c; color: #14251f; }
+    header img { width: 27mm; height: 27mm; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1.2mm #ddede6; }
+    .seek { margin-top: 5mm; padding: 3mm 4mm; background: #ddede6; border-left: 1.2mm solid #ff7d5c; color: #0f3d38; font-size: 10.2pt; font-weight: 650; line-height: 1.4; }
+    section { display: grid; grid-template-columns: 34mm minmax(0, 1fr); column-gap: 4mm; margin-top: 3.4mm; padding-top: 2.8mm; border-top: .8pt solid #0f3d38; }
+    h2 { color: #0f3d38; font-size: 10.6pt; font-weight: 800; font-stretch: 110%; line-height: 1.3; }
+    h3 { font-size: 10pt; font-weight: 750; color: #0f3d38; }
+    h3 span { font-weight: 450; color: #4c625b; }
+    ul { list-style: none; }
+    .before { margin-top: 1.4mm; }
+    h2 small { display: block; margin-top: 1.4mm; color: #4c625b; font-size: 8.4pt; font-weight: 450; font-stretch: 100%; line-height: 1.35; }
+    .job li { margin-top: 1.4mm; }
+    .job small { color: #4c625b; font-size: 8.8pt; margin-left: .4em; }
+    .rows { display: grid; grid-template-columns: 31mm minmax(0, 1fr); gap: 1.7mm 3mm; }
+    dt { font-weight: 750; color: #0f3d38; }
+    b.n { font-weight: 750; color: #b83a1b; font-variant-numeric: tabular-nums; }
+    footer { margin-top: auto; padding-top: 3mm; color: #4c625b; font-size: 8.4pt; }
+    footer a { border-bottom: .6pt solid #ff7d5c; color: #14251f; }
+    @media screen { html { background: #dfe7e4; } body { margin: 24px auto; box-shadow: 0 8px 30px rgba(10, 46, 42, .18); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Gabriel Chinault<i></i></h1>
+      <p class="role" data-en="Unix and kernel, system administration, security. Web, data and AI.">Unix et kernel, administration système, sécurité. Web, data et IA.</p>
+      <p class="contact">
+        <span>Nice</span>
+        <span id="phone" hidden></span>
+        <a href="mailto:gabriel.chinault@outlook.com">gabriel.chinault@outlook.com</a>
+        <a href="https://github.com/gchinaul">github.com/gchinaul</a>
+        <a href="https://fr.linkedin.com/in/gabriel-chinault-0b687038b">linkedin.com/in/gabriel-chinault-0b687038b</a>
+        <a href="https://gchinaul.github.io/">gchinaul.github.io</a>
+      </p>
+    </div>
+    <img src="img/astronaute-carre.jpg" alt="Un astronaute entouré de fleurs" data-en-alt="An astronaut among flowers">
+  </header>
+
+  <p class="seek" data-cfg="recherche">En 2027, je cherche une seconde expérience professionnelle pour valider mon diplôme.</p>
+
+  <section>
+    <h2 data-en="Experience">Expérience</h2>
+    <div class="job">
+      <h3 data-en="Internship in Monaco &lt;span&gt;5 Oct. 2026 to 5 April 2027. Web, AI, data, cybersecurity, low-level programming.&lt;/span&gt;">Stage à Monaco <span>Du 5 oct. 2026 au 5 avril 2027. Web, IA, data, cybersécurité, bas niveau.</span></h3>
+      <ul>
+        <li><span data-en="A project and task management tool, and a mobile app following worksites in real time.">Un outil de gestion de projet et de suivi des tâches, et une application mobile de suivi de chantiers en temps réel.</span><small>Next.js, React, PostgreSQL, Docker</small></li>
+        <li><span data-en="A 3D configurator, 3D websites for retail chains and their dashboard.">Un configurateur 3D, des sites web en 3D pour des réseaux de magasins et leur tableau de bord.</span><small>React, Three.js, Next.js, PostgreSQL</small></li>
+        <li><span data-en="A content manager for video screens (prototype) and a video platform.">Une régie vidéo (prototype) et une plateforme de vidéos.</span><small>Next.js, TypeScript, Fastify, PostgreSQL, Docker</small></li>
+        <li><span data-en="Workshop: motherboard repair, embedded C++, LED soldering, laser cutting, 3D printing, networking.">Atelier : réparation de cartes mères, C++ embarqué, soudure de LED, découpe laser, impression 3D, réseau.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Projects &lt;small&gt;42 scores: 100 = full mandatory part, above: bonuses&lt;/small&gt;">Projets <small>Notes 42 : 100 = partie obligatoire complète, <span style="white-space: nowrap">au-delà</span> : bonus</small></h2>
+    <dl class="rows">
+      <dt data-en="x86 kernel">Noyau x86</dt>
+      <dd data-en="Written with a partner (C, NASM, GRUB, QEMU): boot, segmentation, paging, memory, interrupts. It runs on my website.">En binôme (C, NASM, GRUB, QEMU) : démarrage, segmentation, pagination, mémoire, interruptions. Il s'essaie sur mon site.</dd>
+
+      <dt data-en="Infrastructure">Infrastructure</dt>
+      <dd>Inception-of-Things <b class="n">125</b> (K3s, Vagrant, Argo CD, GitLab), Inception <b class="n">100</b> (Docker, nginx, MariaDB), Born2beroot <b class="n">110</b>, NetPractice <b class="n">100</b>.</dd>
+
+      <dt data-en="Security">Cybersécurité</dt>
+      <dd>ft_malcolm <b class="n">110</b> <span data-en="(ARP spoofing)">(usurpation ARP)</span>, woody_woodpacker <b class="n">110</b> <span data-en="(with a partner: ELF 64 packer, XTEA in assembly)">(en binôme : packer ELF 64, XTEA en assembleur)</span>.</dd>
+
+      <dt data-en="Systems">Système</dt>
+      <dd>minishell <b class="n">125</b>, malloc <b class="n">113</b>, taskmaster <b class="n">100</b> (C++), libasm <b class="n">100</b>, Philosophers <b class="n">100</b>, <span data-en="C++ (modules 00–09)">C++ (modules 00 à 09)</span> <b class="n">100</b>.</dd>
+
+      <dt>Web</dt>
+      <dd>ft_transcendence <b class="n">125</b> <span data-en="(team web application)">(application web en équipe)</span>, webserv <b class="n">125</b> <span data-en="(HTTP server in C++)">(serveur HTTP en C++)</span>.</dd>
+
+      <dt data-en="Maths, algorithms">Maths, algorithmes</dt>
+      <dd>push_swap <b class="n">125</b>, miniRT <b class="n">125</b> <span data-en="(ray tracing)">(lancer de rayons)</span>, FdF <b class="n">125</b>.</dd>
+
+      <dt data-en="In progress">En cours</dt>
+      <dd data-en="A C89 compiler; quantum algorithms run on an IBM machine; ft_ssl (MD5, DES, RSA); BADASS (BGP).">Un compilateur C89 ; des algorithmes quantiques exécutés sur une machine d'IBM ; ft_ssl (MD5, DES, RSA) ; BADASS (BGP).</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-en="Skills">Compétences</h2>
+    <dl class="rows">
+      <dt data-en="Languages">Langages</dt>
+      <dd data-en="C, C++, x86 assembly, Rust, Python, JavaScript, TypeScript, SQL, Bash">C, C++, assembleur x86, Rust, Python, JavaScript, TypeScript, SQL, Bash</dd>
+      <dt data-en="Systems and tools">Système et outils</dt>
+      <dd>Linux, Unix, Git, GDB, Valgrind, Vim, Docker, Kubernetes, Argo CD, Vagrant</dd>
+      <dt data-en="Networking">Réseau</dt>
+      <dd data-en="TCP/IP, sockets, GNS3, network administration">TCP/IP, sockets, GNS3, administration réseau</dd>
+      <dt>Web</dt>
+      <dd>React, Next.js, Three.js, Fastify, PostgreSQL, HTML, CSS</dd>
+      <dt data-en="Spoken">Langues parlées</dt>
+      <dd data-en="French (native), English (professional level)">Français (langue maternelle), anglais (niveau professionnel)</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-en="Education">Formation</h2>
+    <div>
+      <h3>42 Nice <span data-en="Since November 2024. Common core completed.">Depuis novembre 2024. Tronc commun terminé.</span></h3>
+      <p data-en="Level &lt;span data-niveau&gt;&lt;/span&gt; (level 21 corresponds to RNCP 7), &lt;span data-heures&gt;&lt;/span&gt; hours of passed projects (workload estimated by 42), ambassador of the school. No lectures: you learn by building, reviewed by peers.">Niveau <span data-niveau>16,85</span> (le niveau 21 correspond au RNCP 7), <span data-heures>3 142</span> heures de projets validés (charge estimée par 42), ambassadeur de l'école. Sans cours magistraux : on apprend en construisant, corrigé par ses pairs.</p>
+      <p data-en="Working towards two French state-registered titles (RNCP): Unix and kernel, system administration and security; then web, data and AI.">Deux titres RNCP en préparation : Unix et kernel, administration système et sécurité ; puis web, data et IA.</p>
+      <h3 class="before" data-en="Before 42 &lt;span&gt;BTS in digital systems, first year (2019-2020). Vocational baccalauréat in electrical technology (2016-2019).&lt;/span&gt;">Avant 42 <span>BTS Systèmes numériques, première année (2019-2020). Bac pro électrotechnique (2016-2019).</span></h3>
+    </div>
+  </section>
+
+  <footer data-en="Details and code: <a href='https://gchinaul.github.io/?lang=en'>gchinaul.github.io</a>">Détails et code : <a href="https://gchinaul.github.io/">gchinaul.github.io</a></footer>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script>
+    if (I18N.lang === "en" && CONFIG.recherche_en) document.querySelector("[data-cfg=recherche]").textContent = CONFIG.recherche_en;
+    const write = (selector, value) => document.querySelectorAll(selector).forEach((el) => { el.textContent = value.toLocaleString(I18N.locale); });
+    write("[data-niveau]", CONFIG.niveau);
+    write("[data-heures]", PROJECTS.reduce((sum, p) => sum + p[2], 0));
+    if (I18N.lang === "en") document.title = "Resume Gabriel Chinault";
+  </script>
+</body>
+</html>

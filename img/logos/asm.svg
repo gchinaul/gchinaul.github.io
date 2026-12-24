@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Dessiné pour ce site : l'assembleur n'a pas de logo officiel. -->
+  <path stroke="#0f3d38" stroke-width="1.6" stroke-linecap="round" d="M8 1v3M12 1v3M16 1v3M8 20v3M12 20v3M16 20v3M1 8h3M1 12h3M1 16h3M20 8h3M20 12h3M20 16h3"/>
+  <rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="#0f3d38"/>
+  <text x="12" y="14.6" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#fff">x86</text>
+</svg>
