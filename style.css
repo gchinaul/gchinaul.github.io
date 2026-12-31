@@ -62,8 +62,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: 88px; z-in
 .nav .btn[aria-current] { background: var(--deep); color: var(--white); }
 .nav .plain { font-size: 15px; font-weight: 550; text-decoration: none; color: var(--deep); }
 .nav .plain:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nav .cv { padding: 6px 16px; border: 2px solid var(--deep); border-radius: 999px; font-weight: 700; }
-.nav .cv:hover { background: var(--deep); color: var(--white); text-decoration: none; }
 .nav .short { display: none; }
 
 /* le choix de langue : deux lettres lisibles, pas de drapeaux */
@@ -408,7 +406,6 @@ body > footer { background: var(--deep); color: var(--on-deep); display: flex; f
   .nav { inset: auto 8px max(10px, env(safe-area-inset-bottom)); width: auto; max-width: 480px; justify-content: space-between; gap: 0; padding: 5px; }
   .nav .logo, .nav .lang { display: none; }
   .nav-end { gap: 0; }
-  .nav .cv { font-size: 14px; padding: 9px; border: 0; }
   .nav nav { flex: 1; justify-content: space-around; gap: 0; }
   .nav nav a, .nav .btn { font-size: 14px; padding: 11px 9px; }
   .nav .long { display: none; }

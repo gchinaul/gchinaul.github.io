@@ -23,7 +23,14 @@
   function fillLinks() {
     $$("[data-link]").forEach((el) => {
       const key = el.dataset.link, v = (I18N.lang === "en" && CONFIG[key + "_en"]) || CONFIG[key];
-      if (v) { el.href = key === "email" ? "mailto:" + v : v; el.hidden = false; }
+      if (!v) return;
+      if (key === "email") el.href = "mailto:" + v;
+      else if (key === "phone") {
+        const digits = v.replace(/\D/g, "");
+        el.href = "tel:" + (digits.startsWith("0") ? "+33" + digits.slice(1) : "+" + digits);
+      }
+      else el.href = v;
+      el.hidden = false;
     });
   }
   fillConfig();
